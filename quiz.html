@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ציון הקובץ: כמה עולה לכם הקובץ של הספק?</title>
+<meta name="description" content="9 שאלות, שתי דקות. מקבלים ציון לתהליך העלאת מוצרים מקבצי ספקים, הערכה בשקלים של מה שהוא עולה בחודש, ושלוש פעולות שאפשר לעשות לבד.">
+<meta name="theme-color" content="#16191d">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="ציון הקובץ: כמה עולה לכם הקובץ של הספק?">
+<meta property="og:description" content="9 שאלות, שתי דקות: ציון לתהליך ההעלאה, עלות בשקלים, ושלוש פעולות שאפשר לעשות לבד.">
+<!-- [להשלים: כתובת הדף אחרי הפרסום] ואז להסיר את ההערה:
+<meta property="og:url" content="https://guyshoshany-art.github.io/landing/quiz.html">
+-->
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffd23f'/%3E%3Cpath d='M8 10h16M8 16h16M8 22h9' stroke='%2316191d' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='23.5' cy='22' r='3' fill='%231f5fbf'/%3E%3C/svg%3E">
+
+<!--
+  ===== מדידה: מקום ל-Google Analytics ול-Meta Pixel =====
+  להדביק כאן את אותם תגים שבדף הנחיתה, כדי שהמעקב יהיה אחד. [להשלים: Measurement ID / Pixel ID]
+  אירועים מוכנים בסקריפט בתחתית (בהערות): quiz_start, quiz_complete, generate_lead.
+  אם מוסיפים מדידה, לעדכן את שורת הפרטיות במסך הפתיחה.
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  /* אותה פלטה כמו בדף הנחיתה: גרפיט, נייר של גיליון, צהוב בטיחות, כחול של קישור למקור */
+  --ink: #16191d;
+  --ink-soft: #4a5058;
+  --paper: #f3f4f1;
+  --sheet: #ffffff;
+  --accent: #ffd23f;
+  --source: #1f5fbf;
+  --grid: #d6dad4;
+  --cell-green: #1d7349;
+  --amber: #8a5a00;
+  --amber-bg: #fff3d1;
+  --flag: #b8321c;
+  --flag-bg: #fdecea;
+  --ok-bg: #e5f2ea;
+  --wa: #128c7e;
+  --on-dark: #eceee9;
+  --on-dark-soft: #b4bab1;
+  --font-display: "Rubik", "Assistant", system-ui, sans-serif;
+  --font-body: "Assistant", "Rubik", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 1.125rem; line-height: 1.6; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.18; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 1.2rem + 3.4vw, 3.25rem); font-weight: 800; }
+h2 { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.1rem); font-weight: 800; }
+h3 { font-size: 1.25rem; font-weight: 700; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+a { color: var(--source); }
+:focus-visible { outline: 3px solid var(--source); outline-offset: 3px; border-radius: 4px; }
+[tabindex="-1"]:focus { outline: none; }
+.wrap { width: 100%; max-width: 720px; margin-inline: auto; padding-inline: 20px; }
+.screen[hidden], [hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+code {
+  font-family: var(--font-data); font-size: .88em; direction: ltr; unicode-bidi: isolate;
+  display: inline-block; background: #eceee9; border: 1px solid var(--grid); border-radius: 4px; padding: 0 6px; line-height: 1.5;
+}
+
+/* ===== סרגל עליון ===== */
+.top { border-bottom: 1px solid var(--grid); }
+.top-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 1.0625rem; color: var(--ink); text-decoration: none; }
+.brand-mark {
+  width: 22px; height: 22px; border-radius: 5px; background: var(--accent); flex: none;
+  background-image: linear-gradient(var(--ink), var(--ink)), linear-gradient(var(--ink), var(--ink)), linear-gradient(var(--ink), var(--ink));
+  background-size: 12px 2px, 12px 2px, 7px 2px;
+  background-position: center 6px, center 10px, 5px 14px;
+  background-repeat: no-repeat;
+}
+.top-note { font-family: var(--font-data); font-size: .8125rem; color: var(--ink-soft); }
+
+/* ===== כפתורים ===== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; text-align: center;
+  min-height: 56px; padding: 14px 26px; background: var(--accent); color: var(--ink);
+  font-family: var(--font-display); font-weight: 700; font-size: 1.125rem; line-height: 1.2;
+  border: 2px solid var(--ink); border-radius: 10px; box-shadow: 0 4px 0 var(--ink);
+  text-decoration: none; cursor: pointer; transition: transform .12s ease, box-shadow .12s ease;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 5px 0 var(--ink); }
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+.btn-block { width: 100%; }
+.btn-ghost { background: var(--sheet); box-shadow: none; min-height: 48px; padding: 10px 20px; font-size: 1rem; }
+.btn-ghost:hover { box-shadow: none; transform: none; background: #eceee9; }
+.btn-quiet { background: transparent; color: var(--on-dark); border-color: var(--on-dark-soft); box-shadow: none; }
+.btn-quiet:hover { box-shadow: none; transform: none; background: rgba(255,255,255,.08); }
+
+/* ===== מסך פתיחה ===== */
+.intro { padding-block: 36px 56px; }
+.kicker { font-family: var(--font-data); font-size: .875rem; color: var(--ink-soft); margin-bottom: 12px; }
+.cellword { display: inline-block; position: relative; background: var(--sheet); border: 2px solid var(--cell-green); padding: 0 .16em; margin-block: .06em; }
+.cellword::after { content: ""; position: absolute; width: 10px; height: 10px; background: var(--cell-green); border: 2px solid var(--sheet); bottom: -7px; inset-inline-end: -7px; }
+.lede { margin-top: 20px; font-size: 1.1875rem; color: var(--ink-soft); max-width: 34em; }
+.bullets { margin-top: 24px; display: grid; gap: 10px; }
+.bullets li { position: relative; padding-inline-start: 30px; }
+.bullets li::before { content: ""; position: absolute; inset-inline-start: 0; top: .5em; width: 14px; height: 14px; background: var(--accent); border: 2px solid var(--ink); }
+.start { margin-top: 32px; display: grid; gap: 14px; justify-items: start; }
+.fine { font-size: .9375rem; color: var(--ink-soft); max-width: 32em; }
+
+/* ===== שאלון ===== */
+.quiz { padding-block: 28px 56px; }
+.progress { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; }
+.progress i { height: 10px; background: var(--sheet); border: 1px solid var(--grid); }
+.progress i.done { background: var(--accent); border-color: var(--ink); }
+.progress i.cur { background: var(--ink); border-color: var(--ink); }
+.qmeta { margin-top: 10px; font-family: var(--font-data); font-size: .875rem; color: var(--ink-soft); }
+.card { background: var(--sheet); border: 2px solid var(--ink); border-radius: 12px; padding: 20px 18px; box-shadow: 0 4px 0 var(--ink); }
+.quiz .card { margin-top: 14px; }
+.q { font-size: clamp(1.3rem, 1rem + 1.4vw, 1.75rem); }
+.hint { margin-top: 8px; color: var(--ink-soft); font-size: 1rem; }
+.opt {
+  display: block; width: 100%; text-align: start; min-height: 56px; margin-top: 10px; padding: 12px 16px;
+  background: var(--sheet); color: var(--ink); font: inherit; line-height: 1.4;
+  border: 2px solid var(--grid); border-radius: 10px; cursor: pointer;
+}
+.opt:hover { border-color: var(--ink); }
+.opt[aria-pressed="true"] { border-color: var(--ink); background: #fff7d6; box-shadow: inset 0 0 0 1px var(--ink); }
+.back { margin-top: 18px; background: none; border: 0; padding: 12px 4px; min-height: 48px; font: inherit; font-weight: 600; color: var(--source); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+
+/* ===== תוצאה ===== */
+.result { padding-block: 32px 64px; display: grid; gap: 20px; }
+.result > .kicker { margin-bottom: -8px; }
+.score-row { display: grid; gap: 16px; align-items: center; --tc: var(--cell-green); }
+.score-row.t-low { --tc: var(--flag); }
+.score-row.t-mid { --tc: var(--amber); }
+.scorecell { position: relative; justify-self: start; background: var(--sheet); border: 2px solid var(--tc); padding: 8px 22px 10px; text-align: center; font-family: var(--font-data); }
+.scorecell::after { content: ""; position: absolute; width: 10px; height: 10px; background: var(--tc); border: 2px solid var(--sheet); bottom: -7px; inset-inline-end: -7px; }
+.scorecell b { display: block; font-size: 3.25rem; line-height: 1.05; font-weight: 600; }
+.scorecell small { font-size: .875rem; color: var(--ink-soft); }
+.tier-text { color: var(--ink-soft); }
+.dims { margin-top: 12px; }
+.dims li { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--grid); }
+.dims li:first-child { border-top: 0; }
+.cells { display: inline-flex; gap: 4px; }
+.cells i { width: 16px; height: 16px; border: 2px solid var(--ink); background: var(--sheet); }
+.cells i.on { background: var(--cell-green); }
+.s1 .cells i.on { background: var(--amber); }
+.s0 .cells i.on { background: var(--flag); }
+.dstat { min-width: 3.4em; text-align: center; font-size: .875rem; font-weight: 700; padding: 2px 10px; border-radius: 99px; }
+.s2 .dstat { background: var(--ok-bg); color: var(--cell-green); }
+.s1 .dstat { background: var(--amber-bg); color: var(--amber); }
+.s0 .dstat { background: var(--flag-bg); color: var(--flag); }
+
+.big { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.4rem, 1.6rem + 3.6vw, 3.4rem); line-height: 1.1; margin-top: 8px; }
+.big small { font-size: 1.1rem; font-weight: 600; color: var(--ink-soft); }
+.small { font-size: .9375rem; color: var(--ink-soft); margin-top: 8px; }
+.split { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0 0; }
+.split div { background: var(--paper); border: 1px solid var(--grid); border-radius: 8px; padding: 10px 10px 8px; }
+.split dt { font-size: .8125rem; color: var(--ink-soft); line-height: 1.3; }
+.split dd { margin: 4px 0 0; font-family: var(--font-data); font-weight: 600; font-size: 1.0625rem; }
+details { margin-top: 16px; border-top: 1px solid var(--grid); padding-top: 4px; }
+summary { min-height: 48px; display: flex; align-items: center; font-weight: 700; cursor: pointer; color: var(--source); }
+.fields { display: grid; gap: 12px; margin-top: 8px; }
+.field label { display: block; font-size: .9375rem; font-weight: 600; margin-bottom: 4px; }
+.field input {
+  width: 100%; min-height: 48px; padding: 10px 12px; font: inherit; font-size: 1rem; color: var(--ink);
+  background: var(--sheet); border: 2px solid var(--grid); border-radius: 8px;
+}
+.field input:focus { border-color: var(--ink); }
+.field input[dir="ltr"] { text-align: left; }
+
+.fixes-title { margin-top: 8px; }
+.fix { background: var(--sheet); border: 1px solid var(--grid); border-inline-start: 6px solid var(--accent); border-radius: 10px; padding: 18px 18px 16px; }
+.fix + .fix { margin-top: 14px; }
+.fix-n { font-family: var(--font-data); font-size: .8125rem; color: var(--ink-soft); margin-bottom: 4px; }
+.why { margin-top: 8px; color: var(--ink-soft); font-size: 1.0625rem; }
+.fix ol { margin-top: 14px; display: grid; gap: 10px; counter-reset: s; }
+.fix li { counter-increment: s; position: relative; padding-inline-start: 34px; font-size: 1.0625rem; }
+.fix li::before {
+  content: counter(s); position: absolute; inset-inline-start: 0; top: 2px; width: 24px; height: 24px;
+  display: grid; place-items: center; background: var(--ink); color: #fff; border-radius: 50%;
+  font-family: var(--font-data); font-size: .8125rem; font-weight: 600;
+}
+.note { font-size: .9375rem; color: var(--ink-soft); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.cta { background: var(--ink); color: var(--on-dark); border-radius: 14px; padding: 26px 20px; display: grid; gap: 14px; }
+.cta h2 { color: #fff; }
+.cta p { color: var(--on-dark); }
+.cta .fine { color: var(--on-dark-soft); }
+.cta .field label { color: var(--on-dark); }
+.cta .field input { border-color: #4a5058; }
+.cta .field input:focus { border-color: var(--accent); }
+.cta-fields { display: grid; gap: 12px; }
+.cta .btn { width: 100%; }
+
+.foot { border-top: 1px solid var(--grid); padding-block: 22px 40px; font-size: .9375rem; color: var(--ink-soft); }
+
+@media (min-width: 720px) {
+  .score-row { grid-template-columns: auto 1fr; gap: 24px; }
+  .cta-fields { grid-template-columns: 1fr 1fr; }
+  .fields { grid-template-columns: 1fr 1fr; }
+  .cta .btn { width: auto; justify-self: start; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  .top, .no-print, .foot, #intro, #quiz { display: none !important; }
+  .card, .fix { box-shadow: none; break-inside: avoid; }
+  details { display: block; }
+  details > summary { display: none; }
+  details:not([open]) > * { display: block; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="https://guyshoshany-art.github.io/landing/"><span class="brand-mark" aria-hidden="true"></span>מהספק לאתר</a>
+    <span class="top-note">ציון הקובץ</span>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <noscript><p class="card" style="margin-top:24px">הבדיקה הזאת צריכה JavaScript. אפשר להפעיל אותו בדפדפן ולרענן את הדף.</p></noscript>
+
+  <!-- ===== מסך פתיחה ===== -->
+  <section id="intro" class="screen intro" aria-labelledby="intro-title">
+    <p class="kicker">בדיקה חינם, שתי דקות</p>
+    <h1 id="intro-title" tabindex="-1">כמה עולה לכם <span class="cellword">הקובץ</span> של הספק?</h1>
+    <p class="lede">9 שאלות על איך מוצרים עוברים אצלכם מהקובץ של הספק לאתר. בסוף מקבלים ציון, הערכה בשקלים של מה שהתהליך עולה בחודש, ושלוש פעולות שאפשר לעשות בעצמכם כבר היום.</p>
+    <ul class="bullets">
+      <li>ציון מ-0 עד 100 בחמישה נושאים</li>
+      <li>עלות בחודש לפי המספרים שלכם, עם הנחות שאפשר לשנות</li>
+      <li>הוראות עבודה מפורטות, בלי כלים חדשים ובלי לשלוח לי כלום</li>
+    </ul>
+    <div class="start">
+      <button type="button" class="btn" id="start">מתחילים</button>
+      <p class="fine">התשובות נשארות בדפדפן שלכם. שום דבר לא נשלח אליי, אלא אם תלחצו בסוף על כפתור הוואטסאפ.</p>
+    </div>
+  </section>
+
+  <!-- ===== שאלון ===== -->
+  <section id="quiz" class="screen quiz" hidden aria-label="שאלון">
+    <div class="progress" id="progress" aria-hidden="true"></div>
+    <p class="qmeta" id="q-meta"></p>
+    <div class="card">
+      <h2 class="q" id="q-text" tabindex="-1"></h2>
+      <p class="hint" id="q-hint"></p>
+      <div id="opts" role="group" aria-labelledby="q-text"></div>
+    </div>
+    <button type="button" class="back" id="back">חזרה</button>
+  </section>
+
+  <!-- ===== תוצאה ===== -->
+  <section id="result" class="screen result" hidden aria-labelledby="r-title">
+    <p class="kicker">התוצאה שלכם</p>
+    <h2 id="r-title" tabindex="-1"></h2>
+
+    <div class="score-row" id="score-row">
+      <div class="scorecell"><b id="r-score">0</b><small>מתוך 100</small></div>
+      <p class="tier-text" id="r-tier-text"></p>
+    </div>
+
+    <div class="card">
+      <h3>איפה התהליך חזק ואיפה פגיע</h3>
+      <ul class="dims" id="dim-list"></ul>
+    </div>
+
+    <div class="card">
+      <h3>כמה זה עולה לכם בחודש</h3>
+      <p class="big"><span id="c-total">0</span> <small>₪ בחודש</small></p>
+      <p class="small" id="c-basis"></p>
+      <dl class="split">
+        <div><dt>זמן עבודה</dt><dd id="c-labor">0</dd></div>
+        <div><dt>מכירות שמתעכבות</dt><dd id="c-delay">0</dd></div>
+        <div><dt>שעות עבודה בשנה</dt><dd id="c-hours">0</dd></div>
+      </dl>
+      <details>
+        <summary>לשנות את ההנחות</summary>
+        <div class="fields">
+          <div class="field"><label for="in-vol">מוצרים חדשים בחודש</label><input id="in-vol" type="number" inputmode="numeric" min="0" max="5000"></div>
+          <div class="field"><label for="in-min">דקות עבודה למוצר</label><input id="in-min" type="number" inputmode="numeric" min="0" max="600"></div>
+          <div class="field"><label for="in-days">ימי המתנה עד שהמוצר באתר</label><input id="in-days" type="number" inputmode="numeric" min="0" max="365"></div>
+          <div class="field"><label for="in-rate">עלות שעת עבודה (₪)</label><input id="in-rate" type="number" inputmode="numeric" min="0" max="1000"></div>
+          <div class="field"><label for="in-margin">רווח גולמי חודשי של מוצר חדש (₪)</label><input id="in-margin" type="number" inputmode="numeric" min="0" max="5000"></div>
+        </div>
+        <p class="small">הנוסחה: <b>זמן עבודה</b> = מוצרים × דקות ÷ 60 × עלות שעה. <b>מכירות שמתעכבות</b> = מוצרים × ימי המתנה × (רווח חודשי ÷ 30). זה הרכיב הפחות בטוח: הוא מניח שמוצר חדש היה מתחיל למכור מהיום הראשון. אם אצלכם מוצר חדש לוקח זמן להתחיל למכור, הורידו את הרווח החודשי. ההערכה לא כוללת החזרות ושאלות של לקוחות.</p>
+      </details>
+    </div>
+
+    <div>
+      <h2 class="fixes-title" id="fixes-title"></h2>
+      <p class="note" id="fixes-note"></p>
+    </div>
+    <div id="r-fixes"></div>
+
+    <div class="actions no-print">
+      <button type="button" class="btn btn-ghost" id="print">הדפסה או שמירה כ-PDF</button>
+      <button type="button" class="btn btn-ghost" id="restart">להתחיל מחדש</button>
+    </div>
+
+    <div class="cta no-print" id="cta">
+      <h2 id="cta-title"></h2>
+      <p id="cta-text"></p>
+      <div class="cta-fields">
+        <div class="field"><label for="f-name">שם (לא חובה)</label><input id="f-name" type="text" autocomplete="name" maxlength="60"></div>
+        <div class="field"><label for="f-store">כתובת החנות (לא חובה)</label><input id="f-store" type="url" inputmode="url" autocomplete="url" dir="ltr" placeholder="https://" maxlength="200"></div>
+      </div>
+      <a class="btn" id="wa-btn" href="#" target="_blank" rel="noopener"></a>
+      <p class="fine" id="cta-fine">הכפתור פותח וואטסאפ עם הודעה מוכנה שמכילה את התוצאה. אפשר לערוך אותה לפני השליחה.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>מהספק לאתר · וואטסאפ <span dir="ltr">054-4438021</span> · נבנה על ידי מי שמטפל בנתוני רכיבים כבר 26 שנה.</p>
+  </div>
+</footer>
+
+<div class="sr-only" id="sr" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ================= הגדרות להתאמה ================= */
+  var WHATSAPP_NUMBER = '972544438021';
+  var DEF_RATE = 60;     // עלות שעת עבודה, ₪ (אותה הנחה כמו בחישוב התמחור)
+  var DEF_MARGIN = 65;   // רווח גולמי חודשי של מוצר חדש, ₪ (הערכה, אפשר לשנות במסך התוצאה)
+  var FIT_MIN_VOLUME = 35; // מהדלי "21 עד 50" ומעלה נחשב מתאים להצעה
+
+  /* ================= תוכן ================= */
+  var DIMS = [
+    { key: 'ids',   name: 'מק״טים וברקודים',        prio: 0 },
+    { key: 'match', name: 'התאמה לקטלוג הקיים',     prio: 2 },
+    { key: 'src',   name: 'מקור המפרט הטכני',       prio: 3 },
+    { key: 'upd',   name: 'טיפול בקבצים מעודכנים',  prio: 4 },
+    { key: 'safe',  name: 'העלאה בטוחה',            prio: 1 }
+  ];
+
+  var STEPS = [
+    { key: 'cat', q: 'מה החנות מוכרת בעיקר?', hint: '', opts: [
+      { t: 'כלי עבודה וציוד', fit: true },
+      { t: 'חשמל ותאורה', fit: true },
+      { t: 'מוצרי חשמל לבית', fit: true },
+      { t: 'חלקים ואביזרים (אינסטלציה, רכב, חומרה)', fit: true },
+      { t: 'משהו אחר', fit: false }
+    ]},
+    { key: 'vol', q: 'כמה מוצרים חדשים אתם מעלים בחודש, בערך?', hint: 'הערכה גסה מספיקה.', opts: [
+      { t: 'עד 20', v: 12 }, { t: '21 עד 50', v: 35 }, { t: '51 עד 100', v: 75 },
+      { t: '101 עד 200', v: 150 }, { t: 'יותר מ-200', v: 300 }
+    ]},
+    { key: 'min', q: 'כמה דקות לוקח להעלות מוצר אחד, מהשורה בקובץ ועד שהוא באתר?', hint: 'כולל ניקוי, השלמת מפרט, תמונות והעלאה. הערכה גסה מספיקה.', opts: [
+      { t: 'עד 5 דקות', v: 4 }, { t: '6 עד 10 דקות', v: 8 }, { t: '11 עד 20 דקות', v: 15 },
+      { t: '21 עד 40 דקות', v: 30 }, { t: 'יותר מ-40 דקות', v: 50 }
+    ]},
+    { key: 'days', q: 'כמה ימים עוברים בממוצע מהרגע שהקובץ מגיע ועד שהמוצרים באתר?', hint: '', opts: [
+      { t: 'עד יומיים', v: 2 }, { t: '3 עד 7 ימים', v: 5 }, { t: '8 עד 14 ימים', v: 10 },
+      { t: '15 עד 30 ימים', v: 21 }, { t: 'יותר מחודש', v: 40 }
+    ]},
+    { dim: 'ids', q: 'בפעם האחרונה שפתחתם קובץ של ספק באקסל: מה קרה למק״טים ולברקודים?', hint: 'ענו על מה שקרה בפועל בפעם האחרונה, לא על מה שהתכוונתם לעשות.', opts: [
+      { t: 'בדקנו שהעמודות בפורמט טקסט לפני ההעלאה, והכול נשאר כמו בקובץ המקורי', v: 2 },
+      { t: 'גילינו אחרי ההעלאה שאפסים נעלמו, או שברקוד הפך למשהו כמו 1.23E+12', v: 1 },
+      { t: 'לא בדקנו, ואנחנו לא יודעים אם משהו נפגע', v: 0 }
+    ]},
+    { dim: 'match', q: 'איך אתם יודעים איזה מוצר מהקובץ כבר קיים באתר?', hint: 'ענו על מה שקרה בפועל בפעם האחרונה.', opts: [
+      { t: 'משווים מק״ט מול ייצוא של הקטלוג, בנוסחה או בכלי', v: 2 },
+      { t: 'בודקים ידנית, לפי השם או בחיפוש באתר', v: 1 },
+      { t: 'לא בודקים לפני ההעלאה, ומתקנים כפילויות אחר כך', v: 0 }
+    ]},
+    { dim: 'src', q: 'מאיפה מגיע המפרט הטכני בדף המוצר (מידות, הספק, מתח, חומר), ואיך בודקים אותו?', hint: 'ענו על מה שקרה בפועל בפעם האחרונה.', opts: [
+      { t: 'לכל נתון חשוב אפשר להצביע על מקור, ובודקים מדגם לפני ההעלאה', v: 2 },
+      { t: 'לוקחים מהקובץ של הספק או משלימים עם כלי AI, ובודקים כשיש חשד', v: 1 },
+      { t: 'מעתיקים ממקומות שונים, ואי אפשר לדעת מאיפה הגיע כל נתון', v: 0 }
+    ]},
+    { dim: 'upd', q: 'מה קורה כשספק שולח קובץ מעודכן?', hint: 'ענו על מה שקרה בפועל בפעם האחרונה.', opts: [
+      { t: 'יש יום קבוע ובעל תפקיד, ותבנית ידועה לכל ספק', v: 2 },
+      { t: 'מטפל מי שפנוי, וכל פעם מגלים מחדש מה העמודות', v: 1 },
+      { t: 'הקובץ מחכה עד שמישהו מתלונן, לפעמים חודשים', v: 0 }
+    ]},
+    { dim: 'safe', q: 'לפני העלאה של כמות גדולה של מוצרים, מה אתם עושים?', hint: 'ענו על מה שקרה בפועל בפעם האחרונה.', opts: [
+      { t: 'גיבוי של הקטלוג והעלאה ניסיונית של 10 עד 20 מוצרים', v: 2 },
+      { t: 'גיבוי בלבד', v: 1 },
+      { t: 'מעלים ישר', v: 0 }
+    ]}
+  ];
+
+  var FIX = {
+    ids: {
+      title: 'לא לתת לאקסל לאכול את המק״טים והברקודים',
+      why: 'אקסל מוריד אפסים מתחילת קוד, והופך ברקוד ארוך למשהו כמו <code>1.23E+12</code>. אחרי שמירה אי אפשר להחזיר את הספרות שאבדו.',
+      steps: [
+        'לא פותחים קובץ CSV בלחיצה כפולה. פותחים אקסל ריק ובוחרים <b>נתונים ← מטקסט/CSV</b>.',
+        'בחלון התצוגה המקדימה, בתיבה <b>Data Type Detection</b>, בוחרים <b>Do not detect data types</b>. כל העמודות נשארות טקסט.',
+        'לפני העלאה: מסננים את עמודת הברקוד ובודקים שאין ערכים עם <code>E+</code>, ושכל הקודים באורך זהה (בעמודה חדשה: <code>=LEN(A2)</code>).',
+        'אם הספרות כבר נפגעו, חוזרים לקובץ המקורי של הספק. אין דרך לשחזר אותן.'
+      ]
+    },
+    safe: {
+      title: 'גיבוי והעלאה ניסיונית לפני כל העלאה גדולה',
+      why: 'טעות בהעלאה של 300 מוצרים קשה לתקן ביד. טעות בהעלאה של 10 מוצרים לוקחת דקות.',
+      steps: [
+        'לפני כל העלאה גדולה, מייצאים את כל המוצרים לקובץ, ומוסיפים תאריך לשם הקובץ.',
+        'מעלים קודם 10 עד 20 מוצרים. פותחים 3 מהם באתר ובודקים: תמונה, מחיר, מפרט וקטגוריה.',
+        'מעלים קטגוריה אחת בכל פעם, כדי שיהיה קל לזהות איפה משהו השתבש.',
+        'אם משהו נשבר, חוזרים לגיבוי ולא מתקנים ידנית מאות מוצרים.'
+      ]
+    },
+    match: {
+      title: 'לדעת מה כבר קיים לפני שמעלים',
+      why: 'מוצר שמועלה פעמיים הוא כפילות בחנות, ומוצר קיים שמועלה שוב עלול לדרוס מחיר או מפרט שתוקנו ביד.',
+      steps: [
+        'מייצאים את כל מוצרי החנות לקובץ, עם עמודת מק״ט.',
+        'בשני הקבצים, בעמודה חדשה, מנקים את המק״ט: <code>=UPPER(TRIM(A2))</code>. רווח נסתר בסוף הוא הסיבה הנפוצה לכך ששני מק״טים שנראים זהים לא מתאימים.',
+        'בקובץ הספק, בעמודה חדשה: <code>=COUNTIF(Export!B:B,F2)</code> (Export הוא הגיליון עם ייצוא החנות, ו-F הוא המק״ט הנקי). 0 אומר מוצר חדש, ויותר מ-0 אומר שהוא כבר קיים.',
+        'מעלים רק את החדשים, ובודקים בנפרד אם משהו השתנה בקיימים. כפילויות בתוך הקובץ עצמו אפשר להדגיש עם <b>עיצוב מותנה ← ערכים כפולים</b>.'
+      ]
+    },
+    src: {
+      title: 'לכל נתון חשוב, מקור שאפשר ללחוץ עליו',
+      why: 'מפרט שגוי הוא סיבה להחזרות ולשאלות של לקוחות, ונתון בלי מקור אי אפשר לבדוק.',
+      steps: [
+        'בוחרים 5 מוצרים אקראיים מהקובץ (בעמודה חדשה: <code>=RAND()</code>, ממיינים לפיה ולוקחים את החמישה הראשונים).',
+        'לכל מוצר פותחים את עמוד המוצר באתר היצרן, ובודקים 3 שדות שיעלו ללקוח ביוקר אם יהיו שגויים, למשל הספק, המתח והמידות.',
+        'מוסיפים עמודת מקור עם קישור, לפחות לשדות האלה. כך אפשר לענות &quot;מאיפה זה&quot; תוך שניות.',
+        'אם משלימים מפרט בכלי AI, מוסיפים להנחיה: &quot;אם הנתון לא כתוב בעמוד, החזר חסר ואל תנחש&quot;, ובודקים מדגם לפני ההעלאה. טעות אחת במדגם של 5 מצדיקה בדיקה של כל הקובץ.'
+      ]
+    },
+    upd: {
+      title: 'יום קבוע, אדם אחד ותבנית לכל ספק',
+      why: 'קובץ שמחכה &quot;עד שיהיה זמן&quot; הוא מוצר שלא נמכר. וכשכל פעם מגלים מחדש מה העמודות, רוב הזמן הולך על פענוח.',
+      steps: [
+        'קובעים יום קבוע בשבוע או בחודש לטיפול בקבצי ספקים, ובעל תפקיד אחד שאחראי עליו.',
+        'לכל ספק רושמים פעם אחת &quot;מילון עמודות&quot;: איך נקראת כל עמודה בקובץ שלו, ולאיזה שדה באתר היא שייכת.',
+        'בכל פעם מודדים שני מספרים: כמה ימים עברו מהגעת הקובץ עד שהמוצרים באתר, וכמה מוצרים עדיין מחכים.',
+        'ספק שהקובץ שלו משתנה בכל פעם: מבקשים ממנו תבנית קבועה, או לפחות עמודת מק״ט קבועה.'
+      ]
+    },
+    measure: {
+      title: 'שני מספרים שכדאי למדוד מעכשיו',
+      why: 'התהליך שלכם במצב טוב. מה שנשאר הוא מהירות, ומה שלא נמדד לא משתפר.',
+      steps: [
+        'ימים מהרגע שקובץ מגיע ועד שהמוצרים באתר. רושמים בכל פעם בגיליון קטן.',
+        'כמה מוצרים מחכים כרגע בתור. אם המספר גדל חודש אחרי חודש, התהליך איטי יותר מהקצב שבו הספקים מוסיפים מוצרים.',
+        'אם אחד משני המספרים מדאיג אתכם, בדקו בהנחות שלמעלה כמה הוא עולה בשקלים.'
+      ]
+    }
+  };
+
+  var TIERS = {
+    low:  { title: 'הקובץ מנהל אתכם',   text: 'בפעמים האחרונות הקובץ של הספק קבע את הקצב, ולא אתם. החדשות הטובות: שלוש פעולות קטנות מורידות את רוב הסיכון, והן לא דורשות כלים חדשים.' },
+    mid:  { title: 'עובד, אבל דולף',     text: 'התהליך שלכם עובד ברוב הימים, אבל יש נקודות שבהן נתון נפגע בלי שמישהו שם לב. כדאי לסגור אותן לפני העלאה גדולה.' },
+    high: { title: 'תהליך בריא',          text: 'יש לכם יותר סדר ממה שרוב החנויות מחזיקות. מה שנשאר הוא בעיקר מהירות.' }
+  };
+
+  /* ================= מצב ================= */
+  var answers = [];
+  var locked = false;
+  var curStep = 0;
+  var state = null; // תוצאה נוכחית
+
+  function $(id) { return document.getElementById(id); }
+  var screens = ['intro', 'quiz', 'result'];
+
+  function show(id, focusId) {
+    screens.forEach(function (s) { $(s).hidden = (s !== id); });
+    window.scrollTo(0, 0);
+    var f = $(focusId);
+    if (f) { try { f.focus({ preventScroll: true }); } catch (e) { f.focus(); } }
+  }
+
+  /* ================= שאלון ================= */
+  function buildProgress() {
+    var p = $('progress');
+    p.innerHTML = '';
+    STEPS.forEach(function () { p.appendChild(document.createElement('i')); });
+  }
+
+  function showStep(i) {
+    locked = false;
+    var s = STEPS[i];
+    var cells = $('progress').children;
+    for (var k = 0; k < cells.length; k++) {
+      cells[k].className = k < i ? 'done' : (k === i ? 'cur' : '');
+    }
+    $('q-meta').textContent = 'שאלה ' + (i + 1) + ' מתוך ' + STEPS.length;
+    $('q-text').textContent = s.q;
+    $('q-hint').textContent = s.hint || '';
+    $('q-hint').hidden = !s.hint;
+    var box = $('opts');
+    box.innerHTML = '';
+    s.opts.forEach(function (o, idx) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt';
+      b.textContent = o.t;
+      b.setAttribute('aria-pressed', answers[i] === idx ? 'true' : 'false');
+      b.addEventListener('click', function () { choose(i, idx, b); });
+      box.appendChild(b);
+    });
+    curStep = i;
+    show('quiz', 'q-text');
+  }
+
+  function choose(i, idx, btn) {
+    if (locked) { return; }
+    locked = true;
+    answers[i] = idx;
+    var all = $('opts').children;
+    for (var k = 0; k < all.length; k++) { all[k].setAttribute('aria-pressed', 'false'); }
+    btn.setAttribute('aria-pressed', 'true');
+    setTimeout(function () {
+      if (i === STEPS.length - 1) { finish(); } else { showStep(i + 1); }
+    }, 180);
+  }
+
+  /* ================= חישוב ================= */
+  function calc(p) {
+    var hours = p.vol * p.min / 60;
+    var labor = hours * p.rate;
+    var delay = p.vol * p.days * (p.margin / 30);
+    return { hours: hours, labor: labor, delay: delay, total: labor + delay, yearHours: hours * 12 };
+  }
+  function fmt(n) { return Math.round(n).toLocaleString('he-IL'); }
+  function roundMoney(n) { return n >= 1000 ? Math.round(n / 100) * 100 : Math.round(n / 10) * 10; }
+
+  function compute() {
+    var cat = STEPS[0].opts[answers[0]];
+    var p = {
+      vol:  STEPS[1].opts[answers[1]].v,
+      min:  STEPS[2].opts[answers[2]].v,
+      days: STEPS[3].opts[answers[3]].v,
+      rate: DEF_RATE,
+      margin: DEF_MARGIN
+    };
+    var dims = [];
+    var sum = 0;
+    for (var i = 4; i < STEPS.length; i++) {
+      var sc = STEPS[i].opts[answers[i]].v;
+      sum += sc;
+      var d = DIMS.filter(function (x) { return x.key === STEPS[i].dim; })[0];
+      dims.push({ key: d.key, name: d.name, prio: d.prio, score: sc });
+    }
+    var score = sum * 10;
+    var tier = score >= 70 ? 'high' : (score >= 40 ? 'mid' : 'low');
+    return {
+      fit: cat.fit && p.vol >= FIT_MIN_VOLUME,   // נקבע לפי התשובות, לא לפי ההנחות שהמשתמש משנה אחר כך
+      p: p, dims: dims, score: score, tier: tier,
+      base: { vol: p.vol, min: p.min, days: p.days }
+    };
+  }
+
+  /* ================= תוצאה ================= */
+  function finish() {
+    state = compute();
+    // gtag('event', 'quiz_complete', { score: state.score }); // להסיר הערה אחרי הוספת GA4
+    renderResult();
+    show('result', 'r-title');
+    $('sr').textContent = 'התוצאה מוכנה. הציון שלכם הוא ' + state.score + ' מתוך 100.';
+  }
+
+  function isFit() { return state.fit; }
+
+  function renderResult() {
+    var t = TIERS[state.tier];
+    $('r-title').textContent = t.title;
+    $('r-score').textContent = state.score;
+    $('r-tier-text').textContent = t.text;
+    $('score-row').className = 'score-row t-' + state.tier;
+
+    var statusWord = ['פגיע', 'חלקי', 'תקין'];
+    var list = $('dim-list');
+    list.innerHTML = '';
+    state.dims.forEach(function (d) {
+      var li = document.createElement('li');
+      li.className = 's' + d.score;
+      var name = document.createElement('span');
+      name.textContent = d.name;
+      var cells = document.createElement('span');
+      cells.className = 'cells';
+      cells.setAttribute('aria-hidden', 'true');
+      for (var k = 0; k < 2; k++) { var c = document.createElement('i'); if (k < d.score) { c.className = 'on'; } cells.appendChild(c); }
+      var st = document.createElement('span');
+      st.className = 'dstat';
+      st.textContent = statusWord[d.score];
+      li.appendChild(name); li.appendChild(cells); li.appendChild(st);
+      list.appendChild(li);
+    });
+
+    $('in-vol').value = state.p.vol;
+    $('in-min').value = state.p.min;
+    $('in-days').value = state.p.days;
+    $('in-rate').value = state.p.rate;
+    $('in-margin').value = state.p.margin;
+    $('c-basis').textContent = 'הערכה לפי אמצע הטווחים שבחרתם: כ-' + state.base.vol + ' מוצרים בחודש, ' + state.base.min + ' דקות למוצר ו-' + state.base.days + ' ימי המתנה. אפשר לשנות כל הנחה למטה.';
+    renderCost();
+
+    var weak = state.dims.filter(function (d) { return d.score < 2; })
+      .sort(function (a, b) { return a.score - b.score || a.prio - b.prio; })
+      .slice(0, 3);
+    var box = $('r-fixes');
+    box.innerHTML = '';
+    var cards = weak.length ? weak.map(function (d) { return FIX[d.key]; }) : [FIX.measure];
+    $('fixes-title').textContent = weak.length ? (weak.length === 1 ? 'הפעולה שכדאי לעשות קודם' : 'הפעולות שכדאי לעשות קודם') : 'מה כדאי לעשות עכשיו';
+    $('fixes-note').textContent = weak.length
+      ? 'נבחרו לפי הנושאים שבהם קיבלתם את הציון הנמוך ביותר. שמות התפריטים באקסל עשויים להיראות מעט אחרת בגרסה שלכם.'
+      : 'לא נמצא נושא פגיע.';
+    cards.forEach(function (f, idx) {
+      var a = document.createElement('article');
+      a.className = 'fix';
+      a.innerHTML = '<p class="fix-n">' + (weak.length ? 'פעולה ' + (idx + 1) : 'מדידה') + '</p>' +
+        '<h3>' + f.title + '</h3><p class="why">' + f.why + '</p><ol>' +
+        f.steps.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol>';
+      box.appendChild(a);
+    });
+
+    if (isFit()) {
+      $('cta-title').textContent = 'רוצים לראות איך זה נראה על הקובץ שלכם?';
+      $('cta-text').textContent = 'שלחו לי את התוצאה בוואטסאפ, ואכין 3 מוצרים לדוגמה מהקובץ של אחד הספקים שלכם, עם קישור למקור לכל נתון. חינם, בלי התחייבות. אפשר גם לא.';
+      $('wa-btn').textContent = 'שלחו לי את התוצאה בוואטסאפ';
+      $('wa-btn').className = 'btn';
+    } else {
+      $('cta-title').textContent = 'השירות שלי לא בהכרח מתאים לכם';
+      $('cta-text').textContent = 'אני מתמחה בחנויות של מוצרים טכניים שמעלות יותר מ-20 מוצרים בחודש. אם בכל זאת יש לכם שאלה על אחת הפעולות למעלה, אפשר לכתוב לי.';
+      $('wa-btn').textContent = 'יש לי שאלה';
+      $('wa-btn').className = 'btn btn-quiet';
+    }
+    updateWa();
+  }
+
+  function readAssumptions() {
+    function num(id, max) {
+      var v = parseFloat($(id).value);
+      if (!isFinite(v) || v < 0) { v = 0; }
+      return Math.min(v, max);
+    }
+    state.p.vol = num('in-vol', 5000);
+    state.p.min = num('in-min', 600);
+    state.p.days = num('in-days', 365);
+    state.p.rate = num('in-rate', 1000);
+    state.p.margin = num('in-margin', 5000);
+  }
+
+  function renderCost() {
+    var c = calc(state.p);
+    state.cost = c;
+    $('c-total').textContent = fmt(roundMoney(c.total));
+    $('c-labor').textContent = fmt(roundMoney(c.labor)) + ' ₪';
+    $('c-delay').textContent = fmt(roundMoney(c.delay)) + ' ₪';
+    $('c-hours').textContent = fmt(c.yearHours);
+  }
+
+  /* ================= וואטסאפ ================= */
+  function waText() {
+    var name = $('f-name').value.replace(/\s+/g, ' ').trim().slice(0, 60);
+    var store = $('f-store').value.replace(/\s+/g, '').slice(0, 200);
+    var t = TIERS[state.tier].title;
+    var lines = ['היי, עשיתי את "ציון הקובץ" באתר.'];
+    if (name) { lines.push('שמי ' + name + '.'); }
+    lines.push('הציון שלי: ' + state.score + ' מתוך 100 (' + t + ').');
+    lines.push('עלות משוערת: כ-' + fmt(roundMoney(state.cost.total)) + ' ₪ בחודש (' + fmt(state.p.vol) + ' מוצרים בחודש, ' + fmt(state.p.min) + ' דקות למוצר, ' + fmt(state.p.days) + ' ימי המתנה).');
+    if (store) { lines.push('החנות: ' + store); }
+    lines.push(isFit() ? 'אשמח ל-3 מוצרים לדוגמה מהקובץ של הספק שלי.' : 'יש לי שאלה:');
+    return lines.join('\n');
+  }
+
+  function updateWa() {
+    var number = WHATSAPP_NUMBER.replace(/\D/g, '');
+    $('wa-btn').href = 'https://wa.me/' + number + '?text=' + encodeURIComponent(waText());
+  }
+
+  /*
+    ===== חיבור ל-Make או n8n (במקום וואטסאפ בלבד) =====
+    כדי לשמור כל תוצאה כליד בגיליון או ב-CRM:
+    1. ב-Make או ב-n8n יוצרים Webhook, ומעתיקים את הכתובת שלו.
+    2. בלחיצה על #wa-btn (בסוף הקובץ) מוסיפים לפני הפתיחה של הוואטסאפ:
+         fetch('https://YOUR-WEBHOOK-URL', {
+           method: 'POST', headers: { 'Content-Type': 'application/json' },
+           body: JSON.stringify({
+             name: $('f-name').value, store: $('f-store').value,
+             score: state.score, tier: state.tier, fit: isFit(),
+             costPerMonth: Math.round(state.cost.total),
+             assumptions: state.p, answers: answers
+           }), keepalive: true
+         });
+    3. אחרי שמוסיפים את זה, לעדכן את שורת הפרטיות במסך הפתיחה, כי חלק מהנתונים כבר יישלחו אליי.
+  */
+
+  /* ================= אירועים ================= */
+  $('start').addEventListener('click', function () {
+    // gtag('event', 'quiz_start'); // להסיר הערה אחרי הוספת GA4
+    answers = [];
+    buildProgress();
+    showStep(0);
+  });
+
+  $('back').addEventListener('click', function () {
+    if (curStep === 0) { show('intro', 'intro-title'); } else { showStep(curStep - 1); }
+  });
+
+  $('restart').addEventListener('click', function () {
+    answers = [];
+    state = null;
+    show('intro', 'intro-title');
+  });
+
+  $('print').addEventListener('click', function () {
+    try { window.print(); } catch (e) { /* חסום בחלק מהסביבות */ }
+  });
+
+  ['in-vol', 'in-min', 'in-days', 'in-rate', 'in-margin'].forEach(function (id) {
+    $(id).addEventListener('input', function () {
+      readAssumptions();
+      renderCost();
+      updateWa();
+    });
+  });
+  ['f-name', 'f-store'].forEach(function (id) {
+    $(id).addEventListener('input', updateWa);
+  });
+
+  $('wa-btn').addEventListener('click', function () {
+    updateWa();
+    // gtag('event', 'generate_lead', { method: 'quiz' }); // להסיר הערה אחרי הוספת GA4
+    // fbq('track', 'Lead');                               // להסיר הערה אחרי הוספת Meta Pixel
+  });
+})();
+</script>
+</body>
+</html>
