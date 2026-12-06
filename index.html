@@ -224,6 +224,12 @@ bdi { unicode-bidi: isolate; }
 .cr-how { grid-column: 1 / -1; font-size: .9375rem; color: var(--on-dark-soft); }
 .punch { margin-top: 32px; font-family: var(--font-display); font-weight: 700; font-size: 1.375rem; line-height: 1.35; color: #fff; max-width: 28em; }
 .fine { margin-top: 14px; font-size: .8125rem; color: var(--on-dark-soft); max-width: 60em; }
+/* קישור לבדיקת "ציון הקובץ" (קובץ נפרד, quiz.html). על רקע כהה, לכן צהוב ולא כחול */
+.quizlink { margin-top: 28px; padding-top: 22px; border-top: 1px solid #2f353b; max-width: 40em; }
+.quizlink p { color: var(--on-dark); }
+.quizlink a, .final-copy .alt a { color: var(--accent); font-weight: 700; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.quizlink a { display: inline-block; margin-top: 6px; padding-block: 10px; font-family: var(--font-display); font-size: 1.0625rem; }
+.quizlink a:focus-visible, .final-copy .alt a:focus-visible { outline-color: #fff; }
 
 /* ===== השיטה ===== */
 .steps { margin-top: 36px; display: grid; }
@@ -511,6 +517,11 @@ bdi { unicode-bidi: isolate; }
 
     <p class="punch">רק השעות מופיעות בתלוש של מישהו. את השאר לא רואים באף חשבונית.</p>
     <p class="fine">ההנחות בחישוב: שעת עבודה עולה 60 ₪. כל מוצר חדש נמכר פעם בחודש, ברווח של 60 ₪. יש 600 הזמנות בחודש, ומתוכן 2% חוזרות. החזרות ושאלות לא משתנות כשמשנים את מספר המוצרים.</p>
+
+    <div class="quizlink">
+      <p>רוצים לדעת איפה בדיוק התהליך שלכם דולף, ומה אפשר לתקן לבד כבר היום?</p>
+      <a id="quiz-link" href="https://guyshoshany-art.github.io/landing/quiz.html">ציון הקובץ: 9 שאלות, שתי דקות, בלי להשאיר פרטים ←</a>
+    </div>
   </div>
 </section>
 
@@ -678,6 +689,7 @@ bdi { unicode-bidi: isolate; }
     <div class="final-copy">
       <h2 id="final-title">תראו את זה על 3 מוצרים שלכם</h2>
       <p>שלחו קישור לחנות. תוך 3 ימי עסקים תקבלו 3 דפי מוצר לדוגמה, עם מפרט מלא בעברית וקישור למקור ליד כל נתון. חינם, בלי התחייבות.</p>
+      <p class="alt">עוד לא מוכנים לשלוח קישור? <a href="https://guyshoshany-art.github.io/landing/quiz.html">קודם בדקו את הקובץ שלכם</a>. שתי דקות, בלי להשאיר פרטים.</p>
     </div>
 
     <form class="lead-form" id="lead-form" novalidate>
